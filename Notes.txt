@@ -1,0 +1,67 @@
+6-Minute Walk Test Calculator - Refactor Notes
+=============================================
+
+This version is a refactor of Original_index.html into three files:
+- index.html
+- styles.css
+- script.js
+
+The goal was to:
+- Replace manual lap entry with a stopwatch and lap recorder.
+- Keep the original math and behavior of the calculator.
+- Make the layout cleaner on tablets.
+- Make the code easier to read and maintain.
+
+Key changes compared to Original_index.html
+-------------------------------------------
+
+1. Stopwatch replaces lap textarea
+   - Original: A textarea where the user typed cumulative lap times (one per line).
+   - New: A real stopwatch with Start / Stop / Lap / Reset buttons.
+     - Lap times are recorded in a JavaScript array (lapTimes).
+     - Lap times are shown in a table next to the timer.
+   - Calculator now reads from lapTimes directly instead of parsing text.
+
+2. Lap validation
+   - Original: Any times that could be parsed were accepted and then sorted.
+   - New: When the user taps "Lap", the time must be later than the previous lap.
+     - If not, the lap is ignored and a short message is shown under the table.
+   - This prevents mistakes caused by double taps or odd state changes.
+
+3. Smoother and more accurate timer
+   - Original refactor version you wrote used setInterval with a 100 ms step.
+   - New version uses requestAnimationFrame and performance.now().
+     - This removes drift and gives a smoother display on tablets.
+
+4. Minute position validation preserved and clarified
+   - Original checked that:
+     - Positions for minutes 1 to 6 were present.
+     - Positions were between 0 and 25.
+     - Direction was either "out" or "back".
+   - New version keeps the same checks and reuses the same error messages.
+   - Errors are shown under the minute table and in the results area.
+
+5. Layout for tablets and larger screens
+   - Original_index.html used a two-column layout for "Lap Times" and "Sticky-Note Positions".
+   - New version uses that same pattern:
+     - Left card: stopwatch + lap table.
+     - Right card: sticky-note positions.
+   - On phones, cards stack vertically.
+   - Buttons grow to full width on very small screens.
+
+6. Separation of concerns
+   - Original_index.html had HTML, CSS, and JavaScript in one file.
+   - New version:
+     - index.html contains structure and a few small explanatory comments.
+     - styles.css contains layout and visual rules.
+     - script.js contains all behavior, including stopwatch and calculator logic.
+   - This makes it easier to reason about changes and compare behavior over time.
+
+7. Output format preserved
+   - The final per minute table and totals in the Results area match the original.
+   - Fields:
+     - Minute number.
+     - Time in seconds at that minute mark.
+     - Distance in meters for that minute.
+     - Laps for that minute.
+   - Totals for distance and laps over the full 6 minutes are printed at the bottom.
